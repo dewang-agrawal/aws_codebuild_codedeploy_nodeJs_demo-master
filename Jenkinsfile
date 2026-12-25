@@ -1,16 +1,7 @@
-
 pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Checking out source code'
-                checkout scm
-                sh 'ls -la'
-            }
-        }
-
         stage('Hello World') {
             steps {
                 echo 'Hello from Jenkins!'
