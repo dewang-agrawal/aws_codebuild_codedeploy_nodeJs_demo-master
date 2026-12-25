@@ -1,61 +1,40 @@
+
 pipeline {
-    agent { label 'ec2Agent' }
-    tools {nodejs "node16" }
-    environment {
-        NODE_ENV='production'
-    }
-    
-  
+    agent any
+
     stages {
-       
-        stage('source') {
+        stage('Checkout') {
             steps {
-               checkout scm
-               sh 'ls -la'
+                echo 'Checking out source code'
+                checkout scm
+                sh 'ls -la'
             }
-            
         }
-        
-         stage('build') {
-             environment{
-                 NODE_ENV='StagingGitTest'
-             }
-             
-            
+
+        stage('Hello World') {
             steps {
-             echo NODE_ENV
-            //  withCredentials([string(credentialsId: 'e8f8ff88-49e0-433a-928d-36a518cd30d6', variable: 'secver')]) {
-            //     // some block
-            //     echo secver
-            // }
-            sh 'npm install'
+                echo 'Hello from Jenkins!'
+                sh 'cat index.js'
             }
-            
         }
-        
-        //  stage('saveArtifact') {
-        //     steps {
-        //       archiveArtifacts artifacts: '**', followSymlinks: false
-        //     }
-            
-        // }
-        
-        
-        
+
+        stage('Build') {
+            steps {
+                echo 'Build stage started'
+                echo 'Build completed successfully'
+            }
+        }
     }
 
-    post {  
-         always {  
-             echo 'This will always run'  
-         }  
-         success {  
-             echo 'This will run only if successful'  
-         }  
-         failure {  
-             mail bcc: '', body: "<b>Example</b><br>Project: ${env.JOB_NAME} <br>Build Number: ${env.BUILD_NUMBER} <br> URL de build: ${env.BUILD_URL}", cc: '', charset: 'UTF-8', from: '', mimeType: 'text/html', replyTo: '', subject: "ERROR CI: Project name -> ${env.JOB_NAME}", to: "foo@foomail.com";  
-         }  
-         unstable {  
-             echo 'This will run only if the run was marked as unstable'  
-         }   
-     }
+    post {
+        always {
+            echo 'Pipeline execution completed'
+        }
+        success {
+            echo 'Pipeline successful!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
 }
