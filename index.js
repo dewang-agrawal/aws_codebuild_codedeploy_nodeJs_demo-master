@@ -5,7 +5,7 @@ const config = require('config')
 console.log(config);
 
 app.get('/', (req, res) => {
-  res.send('CICD Pipleline V3!')
+  res.send('CICD Pipleline V4!')
 })
 
 app.get('/status', (req, res) => {
